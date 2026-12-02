@@ -309,22 +309,23 @@ received.
 > However, one of the features of these algorithms is that any result that has
 > been constructed will remain the same even if more inputs are added, i.e. if
 > we view the algorithm as a function $$F$$ that maps from an input stream to a
-> set of results, then $$F(\{i_0, \ldots, i_j\}) \subseteq F(\{i_0, \ldots, i_j,
-> i_{j + 1}\})$$. Applying the algorithm in real-time is then effectively the
-> same as evaluating the function on increasingly large subsets of the input
-> stream, i.e. $$F(\{i_0\}), F(\{i_0, i_1\}), F(\{i_0, i_1, i_2\}), \ldots$$
+> set of results, then
+> $$F(\{i_0, \ldots, i_j\}) \subseteq F(\{i_0, \ldots, i_j, i_{j + 1}\})$$.
+> Applying the algorithm in real-time is then effectively the same as evaluating
+> the function on increasingly large subsets of the input stream, i.e.
+> $$F(\{i_0\}), F(\{i_0, i_1\}), F(\{i_0, i_1, i_2\}), \ldots$$
 
 ##### Math Stuff
 
 **Definition**: We define the *pressure* $$\sigma$$ as the amount of force which
 is applied to the writing surface with the stylus, as reported by the platform.
 We expect $$\sigma \in [0, 1]$$ for devices that report pressure, with 0 and 1
-representing the minimum and maximum detectable pressure, or $$\sigma =
-\emptyset$$ if the device does not report pressure. $$\square$$
+representing the minimum and maximum detectable pressure, or
+$$\sigma = \emptyset$$ if the device does not report pressure. $$\square$$
 
 **Definition**: We define the *tilt* $$\theta$$ as the angle between the stylus,
-and a vector perpendicular to the writing surface. We expect $$\theta \in [0,
-\frac{\pi}{2}]$$. $$\square$$
+and a vector perpendicular to the writing surface. We expect
+$$\theta \in [0, \frac{\pi}{2}]$$. $$\square$$
 
 **Definition:** We define the *orientation* $$\phi$$ as the counter-clockwise
 angle between the projection of the stylus onto the writing surface, and the
@@ -364,11 +365,11 @@ $$s^\sigma$$, $$s^\theta$$, and $$s^\phi$$ respectively. $$\square$$
 **Definition:** We define the *linear interpolation function* $$L$$ such that
 $$L(a, b, \lambda) = a + \lambda (b - a)$$. $$\square$$
 
-**Definition:** We define the *normalization function* $$N$$ such that $$N(a, b,
-\lambda) = \frac{\lambda - a}{b - a}$$. $$\square$$
+**Definition:** We define the *normalization function* $$N$$ such that
+$$N(a, b, \lambda) = \frac{\lambda - a}{b - a}$$. $$\square$$
 
-**Definition:** We define the *clamp function* $$C$$ such that $$C(a, b,
-\lambda) = \max(a, \min(b, \lambda))$$. $$\square$$
+**Definition:** We define the *clamp function* $$C$$ such that
+$$C(a, b, \lambda) = \max(a, \min(b, \lambda))$$. $$\square$$
 
 #### Wobble Smoothing
 
@@ -435,8 +436,8 @@ N(v_{min}, v_{max}, v_j), & \mathrm{o.w.}
 p'_j & = L\left(\overline p_j, i_j^p, \lambda_j\right)
 \end{align*}$$
 
-Finally, we construct raw input $$i'_j = \left\{p'_j, i_j^t, i_j^\sigma\right\}.
-\square$$
+Finally, we construct raw input
+$$i'_j = \left\{p'_j, i_j^t, i_j^\sigma\right\}. \square$$
 
 ### Resampling
 
@@ -457,8 +458,9 @@ We construct a sequence $$\{a_1, a_2, \ldots, a_n\}$$ such that $$a_j = \left
 the required number of interpolations between each pair of raw inputs.
 
 We then construct a sequence of sequences $$\{u_1, u_2, \ldots, u_n\}$$ such
-that $$u_j = \{L(i_{j - 1}, i_j, \frac{k}{a_j} \, | \, k = 1, 2, \ldots,
-a_j\}$$. Finally, we construct the upsampled input stream by concatenation:
+that
+$$u_j = \{L(i_{j - 1}, i_j, \frac{k}{a_j} \, | \, k = 1, 2, \ldots, a_j\}$$.
+Finally, we construct the upsampled input stream by concatenation:
 $$U = \{i_0, u_1, u_2, \ldots, u_n\}$$. $$\square$$
 
 ### Position Modeling
@@ -507,13 +509,13 @@ matches the form of the equation for a sphere moving through a viscous fluid.
 See [Kinetic Friction](https://en.wikipedia.org/wiki/Friction#Kinetic_friction)
 and [Stokes' Law](https://en.wikipedia.org/wiki/Stokes%27_law).
 
-From the equations of motion, we know that $$v(t) = \frac{ds}{dt}$$ and $$a(t) =
-\frac{dv}{dt} = \frac{d^2s}{dt^2}$$. By substitution, we arrive at the ordinary
-differential equation stated above. $$\square$$
+From the equations of motion, we know that $$v(t) = \frac{ds}{dt}$$ and
+$$a(t) = \frac{dv}{dt} = \frac{d^2s}{dt^2}$$. By substitution, we arrive at the
+ordinary differential equation stated above. $$\square$$
 
-**Algorithm #3:** Given an incomplete input stream $$\{i_0, i_1, \ldots,
-i_n\}$$, initial position $$s_0$$, and initial velocity $$v_0$$, we construct
-tip states $$\{q_0, q_1, \ldots\}$$ as follows:
+**Algorithm #3:** Given an incomplete input stream
+$$\{i_0, i_1, \ldots, i_n\}$$, initial position $$s_0$$, and initial velocity
+$$v_0$$, we construct tip states $$\{q_0, q_1, \ldots\}$$ as follows:
 
 NOTE: When modeling a stroke, we choose $$s_0 = i_0^p$$ and $$v_0 = 0$$, such
 that pen is at stationary at the first raw input point. The `StrokeEndPredictor`
@@ -535,10 +537,10 @@ NOTE: The values of $$M$$ and $$k_d$$ are
 `PositionModelerParams::spring_mass_constant` and
 `PositionModelerParams::drag_constant`, respectively.
 
-We define $$s_j = s(i_j^t)$$, $$v_j = \frac{ds}{dt}(i_j^t)$$, and $$a_j =
-\frac{d^2s}{dt^2}(i_j^t)$$, and use the given $$s_0$$ and $$v_0$$. Recalling
-that $$\Phi(i_j^t) = i_j^p$$, we can iteratively construct the each following
-position:
+We define $$s_j = s(i_j^t)$$, $$v_j = \frac{ds}{dt}(i_j^t)$$, and
+$$a_j = \frac{d^2s}{dt^2}(i_j^t)$$, and use the given $$s_0$$ and $$v_0$$.
+Recalling that $$\Phi(i_j^t) = i_j^p$$, we can iteratively construct the each
+following position:
 
 $$\begin{align*}
 \Delta_j & = i_j^t - i_{j - 1}^t \\
@@ -586,12 +588,12 @@ discard the candidate, stop iterating, and declare the stroke complete. Further
 iterations are unlikely to yield any significant progress.
 
 We then construct the segment $$S$$ connecting $$q_{final}^p$$ and $$q_c^p$$,
-and find the point $$S_\omega$$ on $$S$$ nearest to $$\omega$$. If $$S_\omega
-\neq q_c^p$$, it means that the candidate has overshot the anchor. We discard
-the candidate, and find a new candidate using a smaller timestep, setting
-$$\Delta_{next}$$ to one half its previous value. This is repeated until either
-we find a candidate that does not overshoot the anchor, or the minimum distance
-traveled check fails.
+and find the point $$S_\omega$$ on $$S$$ nearest to $$\omega$$. If
+$$S_\omega \neq q_c^p$$, it means that the candidate has overshot the anchor. We
+discard the candidate, and find a new candidate using a smaller timestep,
+setting $$\Delta_{next}$$ to one half its previous value. This is repeated until
+either we find a candidate that does not overshoot the anchor, or the minimum
+distance traveled check fails.
 
 Once we have found a suitable candidate, we let $$q_{next} = q_c$$.
 
@@ -735,9 +737,10 @@ NOTE: The full derivation of $$F_C$$ can be found in the comments of
 `KalmanPredictor::ConstructCubicConnector`, in
 `internal/prediction/kalman_predictor.cc`.
 
-We construct the times at which to sample the curve $$t_i = i \cdot n \cdot
-\Delta_t, i \in \{1, 2, \ldots, n\}$$, and construct the tip states $$p_i =
-\{F_C(t_i), \frac{d F_C}{d t}(t_i), q^t + t_i\}$$. $$\square$$
+We construct the times at which to sample the curve
+$$t_i = i \cdot n \cdot \Delta_t, i \in \{1, 2, \ldots, n\}$$, and construct the
+tip states $$p_i = \{F_C(t_i), \frac{d F_C}{d t}(t_i), q^t + t_i\}$$.
+$$\square$$
 
 **Algorithm #8:** Given the number of raw inputs received so far $$n$$, the last
 raw input received $$i_R$$, the target prediction duration $$t_p$$, the
@@ -850,8 +853,9 @@ for all $$j > n - n_{search}, \mathrm{distance}(s_k, q^p) \leq
 \mathrm{distance}(s_j, q^p)$$.
 
 We define $$r$$ be the ratio of $$s_k$$'s length at which the closest point to
-$$q^p$$ lies, and use this to interpolate between the stylus values of $$i_{k -
-1}$$ and $$i_k$$, allowing for the orientation to "wrap" at $$0 = 2 \pi$$:
+$$q^p$$ lies, and use this to interpolate between the stylus values of
+$$i_{k - 1}$$ and $$i_k$$, allowing for the orientation to "wrap" at
+$$0 = 2 \pi$$:
 
 $$\begin{align*}
 \rho & = L(i_{k - 1}^\rho, i_k^\rho, r) \\
@@ -863,5 +867,5 @@ L(i_{k - 1}^\phi, i_k^\phi, r), & \mathrm{o.w.} \\
 \end{cases} \\
 \end{align*}$$
 
-Finally, we construct the stylus state $$s = \{\rho, \theta, \mod(\phi, 2
-\pi)\}$$. $$\square$$
+Finally, we construct the stylus state
+$$s = \{\rho, \theta, \mod(\phi, 2 \pi)\}$$. $$\square$$

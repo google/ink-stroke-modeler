@@ -42,13 +42,13 @@ const StrokeModelParams kDefaultParams{
     .position_modeler_params{
         .spring_mass_constant = 11.f / 32400,
         .drag_constant = 72.f,
-        .loop_contraction_mitigation_params =
-            {.is_enabled = false,
-             .speed_lower_bound = -1,
-             .speed_upper_bound = -1,
-             .interpolation_strength_at_speed_lower_bound = -1,
-             .interpolation_strength_at_speed_upper_bound = -1,
-             .min_speed_sampling_window = Duration(0)}},
+        .loop_contraction_mitigation_params = {
+            .is_enabled = false,
+            .speed_lower_bound = -1,
+            .speed_upper_bound = -1,
+            .interpolation_strength_at_speed_lower_bound = -1,
+            .interpolation_strength_at_speed_upper_bound = -1,
+            .min_speed_sampling_window = Duration(0)}},
     .sampling_params{.min_output_rate = 180,
                      .end_of_stroke_stopping_distance = .001,
                      .end_of_stroke_max_iterations = 20},

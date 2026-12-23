@@ -3,6 +3,11 @@ build --cxxopt=-std=c++20
 build --host_cxxopt=-std=c++20
 build --lockfile_mode=error
 
+# Silence a long warning about this default switching in the future.
+build --incompatible_default_to_explicit_init_py
+# Only log warnings from root workspace targets.
+build --output_filter=^//
+
 # To create this file, please run:
 #  bazel run @fuzztest//bazel:setup_configs > fuzztest.bazelrc
 try-import %workspace%/fuzztest.bazelrc

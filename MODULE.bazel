@@ -13,36 +13,42 @@
 # limitations under the License.
 
 # When this is updated, the lockfile should be regenerated with:
-# bazel-8.7.0 mod deps --lockfile_mode=update
+# bazelisk mod deps --lockfile_mode=update
 
 bazel_dep(
     name = "abseil-cpp",
-    version = "20260526.0",
+    version = "20260817.0",
 )
 
 bazel_dep(
     name = "googletest",
-    version = "1.17.0.bcr.2",
+    version = "1.18.0.bcr.1",
     dev_dependency = True,
 )
 
 bazel_dep(name = "platforms", version = "1.1.0")
-bazel_dep(name = "rules_android", version = "0.6.0")
-bazel_dep(name = "rules_cc", version = "0.2.18")
+bazel_dep(name = "rules_android", version = "0.8.3")
+bazel_dep(name = "rules_cc", version = "0.2.31")
 
 bazel_dep(
     name = "fuzztest",
-    version = "20260629.0",
+    version = "20260629.0.bcr.1",
     dev_dependency = True,
 )
 
-bazel_dep(name = "protobuf", version = "33.5")
+bazel_dep(name = "protobuf", version = "38.0-rc1")
 
 # For toolchains
-bazel_dep(name = "toolchains_llvm", version = "1.12.0")
+bazel_dep(name = "toolchains_llvm", version = "1.15.0")
 
 llvm = use_extension("@toolchains_llvm//toolchain/extensions:llvm.bzl", "llvm")
 llvm.toolchain(llvm_version = "23.1.4")
 use_repo(llvm, "llvm_toolchain")
 
 register_toolchains("@llvm_toolchain//:all")
+
+# Working around a problem with a transitive dependency:
+single_version_override(
+    module_name = "envoy_api",
+    version = "0.0.0-20260130-84e8436",
+)
